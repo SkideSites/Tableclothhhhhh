@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSSO FUOCO – Tablecloth & Menu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700&family=Noto+Serif+SC:wght@300;400;500&display=swap');
+
+:root {
+–ivory: #F7F2E8;
+–charcoal: #1A1A1A;
+–gold: #B8922A;
+–gold-pale: #E8D49A;
+–red-deep: #8C1A0A;
+–white: #FDFAF3;
+}
+
+- { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+background:ffffff;
+font-family:‘Cormorant Garamond’,Georgia,serif;
+min-height:100vh;
+display:flex; flex-direction:column; align-items:center;
+padding:40px 20px 60px;
+}
+.page-meta {
+font-family:‘Cinzel’,serif; font-size:9px; letter-spacing:4px;
+color:#555; text-transform:uppercase; margin-bottom:28px; text-align:center;
+}
+
+/* ── TABLECLOTH ── */
+.tablecloth {
+width:1200px; height:860px;
+background:var(–ivory);
+position:relative; overflow:hidden;
+box-shadow:0 40px 100px rgba(0,0,0,0.7),0 0 0 1px rgba(184,146,42,0.25),inset 0 0 120px rgba(184,146,42,0.04);
+}
+.tablecloth::before {
+content:’’; position:absolute; inset:0; z-index:1; pointer-events:none;
+background-image:
+repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(140,110,60,0.025) 2px,rgba(140,110,60,0.025) 3px),
+repeating-linear-gradient(90deg,transparent,transparent 2px,rgba(140,110,60,0.025) 2px,rgba(140,110,60,0.025) 3px);
+}
+.b-outer { position:absolute; inset:16px; border:1.8px solid var(–gold); z-index:2; pointer-events:none; }
+.b-mid   { position:absolute; inset:20px; border:0.5px solid rgba(184,146,42,0.35); z-index:2; pointer-events:none; }
+.b-inner { position:absolute; inset:24px; border:0.5px solid rgba(184,146,42,0.18); z-index:2; pointer-events:none; }
+.csq { position:absolute; width:11px; height:11px; background:var(–gold); z-index:3; }
+.csq.tl { top:13px; left:13px; } .csq.tr { top:13px; right:13px; }
+.csq.bl { bottom:13px; left:13px; } .csq.br { bottom:13px; right:13px; }
+
+.orn { position:absolute; z-index:3; pointer-events:none; }
+.orn-top    { top:32px; left:50%; transform:translateX(-50%); width:340px; }
+.orn-bot    { bottom:32px; left:50%; transform:translateX(-50%) rotate(180deg); width:340px; }
+.orn-left   { left:32px; top:50%; transform:translateY(-50%) rotate(-90deg); width:200px; }
+.orn-right  { right:32px; top:50%; transform:translateY(-50%) rotate(90deg); width:200px; }
+
+.cm { position:absolute; z-index:4; opacity:0.13; pointer-events:none; }
+.cm.tl { top:38px; left:38px; } .cm.tr { top:38px; right:38px; transform:rotate(90deg); }
+.cm.bl { bottom:38px; left:38px; transform:rotate(-90deg); } .cm.br { bottom:38px; right:38px; transform:rotate(180deg); }
+
+/* ── CENTER LOGO ── */
+.center-logo {
+position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+text-align:center; z-index:10; width:480px;
+}
+.logo-emblem {
+display:flex; justify-content:center; margin-bottom:12px;
+}
+.emblem-img {
+width:58px; height:58px; object-fit:cover; border-radius:50%;
+border:1.5px solid rgba(184,146,42,0.4);
+box-shadow:0 2px 12px rgba(0,0,0,0.18);
+}
+.logo-name {
+font-family:‘Cinzel Decorative’,‘Cinzel’,serif;
+font-size:40px; font-weight:700; line-height:1; letter-spacing:7px; white-space:nowrap;
+}
+.logo-name .red { color:var(–red-deep); }
+.logo-name .blk { color:var(–charcoal); }
+.logo-rule-wrap { display:flex; align-items:center; justify-content:center; gap:12px; margin:10px 0 8px; }
+.logo-rule { flex:1; height:0.6px; background:linear-gradient(90deg,transparent,var(–gold),transparent); }
+.logo-diamond { width:6px; height:6px; background:var(–gold); transform:rotate(45deg); flex-shrink:0; }
+.logo-sub { font-family:‘Cinzel’,serif; font-size:10.5px; letter-spacing:5px; color:var(–charcoal); text-transform:uppercase; font-weight:400; }
+.logo-info { margin-top:12px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.logo-address, .logo-phones {
+font-family:‘Cormorant Garamond’,serif; font-size:11.5px; color:var(–charcoal);
+opacity:0.65; letter-spacing:0.8px; text-align:center; line-height:1.6;
+}
+
+/* ── QR ZONES ── */
+.qr-zone { position:absolute; z-index:10; display:flex; flex-direction:column; align-items:center; text-align:center; width:195px; }
+.qr-zone.TL { top:52px; left:52px; }
+.qr-zone.TR { top:52px; right:52px; }
+.qr-zone.BL { bottom:52px; left:52px; }
+.qr-zone.BR { bottom:52px; right:52px; }
+
+.qr-frame {
+position:relative; width:152px; height:152px; padding:8px;
+background:#FDFAF3; border:1px solid var(–gold);
+box-shadow:0 0 0 3px rgba(184,146,42,0.10),0 4px 16px rgba(0,0,0,0.10);
+}
+.qr-frame::before { content:’’; position:absolute; top:-4px; left:-4px; width:16px; height:16px; border-top:2px solid var(–gold); border-left:2px solid var(–gold); }
+.qr-frame::after  { content:’’; position:absolute; bottom:-4px; right:-4px; width:16px; height:16px; border-bottom:2px solid var(–gold); border-right:2px solid var(–gold); }
+.fc-tr { position:absolute; top:-4px; right:-4px; width:16px; height:16px; border-top:2px solid var(–gold); border-right:2px solid var(–gold); }
+.fc-bl { position:absolute; bottom:-4px; left:-4px; width:16px; height:16px; border-bottom:2px solid var(–gold); border-left:2px solid var(–gold); }
+.qr-frame img { width:100%; height:100%; display:block; }
+
+.lang-flag { width:28px; height:2px; background:var(–gold); margin:9px auto 5px; opacity:0.7; }
+.qr-label { font-family:‘Cinzel’,serif; font-size:13px; font-weight:500; color:var(–charcoal); letter-spacing:3.5px; text-transform:uppercase; }
+.qr-label.zh { font-family:‘Noto Serif SC’,‘Cinzel’,serif; letter-spacing:8px; font-size:14px; }
+.qr-scan { margin-top:4px; font-family:‘Cormorant Garamond’,serif; font-style:italic; font-size:10.5px; color:var(–charcoal); opacity:0.5; }
+
+/* ── MENU OVERLAYS ── */
+.menu-overlay { display:none; position:fixed; inset:0; background:rgba(20,16,12,0.92); z-index:100; overflow-y:auto; padding:40px 20px; }
+.menu-overlay:target { display:flex; justify-content:center; }
+.menu-card { background:var(–ivory); width:100%; max-width:680px; position:relative; padding:56px 52px 60px; box-shadow:0 30px 80px rgba(0,0,0,0.6); border:1px solid var(–gold-pale); height:fit-content; }
+.menu-close { position:sticky; top:0; float:right; margin-bottom:-30px; z-index:10; background:var(–charcoal); color:var(–ivory); font-family:‘Cinzel’,serif; font-size:9px; letter-spacing:3px; text-transform:uppercase; text-decoration:none; padding:8px 16px; border:1px solid var(–gold); display:inline-block; }
+.menu-close:hover { background:var(–red-deep); }
+.menu-header { text-align:center; border-bottom:0.5px solid var(–gold-pale); padding-bottom:28px; margin-bottom:32px; }
+.menu-header .rest-name { font-family:‘Cinzel Decorative’,serif; font-size:22px; font-weight:700; letter-spacing:4px; }
+.menu-header .rest-name .r { color:var(–red-deep); }
+.menu-header .rest-name .b { color:var(–charcoal); }
+.menu-header .rest-sub { font-family:‘Cinzel’,serif; font-size:9px; letter-spacing:4px; color:var(–charcoal); margin-top:6px; opacity:0.65; }
+.sec-title { font-family:‘Cinzel’,serif; font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(–charcoal); text-align:center; margin:28px 0 6px; padding-bottom:8px; border-bottom:0.5px solid var(–gold-pale); }
+.sec-title.mc { font-size:13px; letter-spacing:5px; border-bottom:1px solid var(–gold); margin-top:0; color:var(–red-deep); }
+.menu-item { display:flex; justify-content:space-between; align-items:baseline; padding:5px 0; border-bottom:0.3px dotted rgba(184,146,42,0.25); gap:12px; }
+.menu-item:last-child { border-bottom:none; }
+.item-name { font-family:‘Cormorant Garamond’,serif; font-size:15px; color:var(–charcoal); line-height:1.4; }
+.item-price { font-family:‘Cinzel’,serif; font-size:12px; color:var(–gold); white-space:nowrap; flex-shrink:0; letter-spacing:1px; }
+</style>
+
+</head>
+<body>
+
+<div class="page-meta">ROSSO FUOCO · TABLECLOTH DESIGN · PRINT-READY · 1200 × 860 px</div>
+
+<div class="tablecloth" id="top">
+
+  <div class="b-outer"></div><div class="b-mid"></div><div class="b-inner"></div>
+  <div class="csq tl"></div><div class="csq tr"></div><div class="csq bl"></div><div class="csq br"></div>
+
+  <!-- Top ornament -->
+
+  <svg class="orn orn-top" viewBox="0 0 340 24" fill="none">
+    <g opacity="0.6" stroke="#B8922A" stroke-width="0.8">
+      <line x1="0" y1="12" x2="128" y2="12"/>
+      <polygon points="136,12 141,7 146,12 141,17" fill="#B8922A" stroke="none" opacity="0.8"/>
+      <circle cx="155" cy="12" r="6" stroke="#B8922A" fill="none"/>
+      <circle cx="155" cy="12" r="2.5" fill="#B8922A" stroke="none"/>
+      <polygon points="164,12 169,7 174,12 169,17" fill="#B8922A" stroke="none" opacity="0.8"/>
+      <line x1="182" y1="12" x2="340" y2="12"/>
+      <line x1="70" y1="12" x2="70" y2="6"/><line x1="70" y1="6" x2="65" y2="3"/><line x1="70" y1="6" x2="75" y2="3"/>
+      <line x1="270" y1="12" x2="270" y2="6"/><line x1="270" y1="6" x2="265" y2="3"/><line x1="270" y1="6" x2="275" y2="3"/>
+    </g>
+  </svg>
+  <!-- Bottom ornament -->
+  <svg class="orn orn-bot" viewBox="0 0 340 24" fill="none">
+    <g opacity="0.6" stroke="#B8922A" stroke-width="0.8">
+      <line x1="0" y1="12" x2="128" y2="12"/>
+      <polygon points="136,12 141,7 146,12 141,17" fill="#B8922A" stroke="none" opacity="0.8"/>
+      <circle cx="155" cy="12" r="6" stroke="#B8922A" fill="none"/>
+      <circle cx="155" cy="12" r="2.5" fill="#B8922A" stroke="none"/>
+      <polygon points="164,12 169,7 174,12 169,17" fill="#B8922A" stroke="none" opacity="0.8"/>
+      <line x1="182" y1="12" x2="340" y2="12"/>
+      <line x1="70" y1="12" x2="70" y2="6"/><line x1="70" y1="6" x2="65" y2="3"/><line x1="70" y1="6" x2="75" y2="3"/>
+      <line x1="270" y1="12" x2="270" y2="6"/><line x1="270" y1="6" x2="265" y2="3"/><line x1="270" y1="6" x2="275" y2="3"/>
+    </g>
+  </svg>
+  <!-- Side ornaments -->
+  <svg class="orn orn-left" viewBox="0 0 200 24" fill="none">
+    <g opacity="0.4" stroke="#B8922A" stroke-width="0.8">
+      <line x1="0" y1="12" x2="84" y2="12"/>
+      <circle cx="92" cy="12" r="4.5" stroke="#B8922A" fill="none"/>
+      <circle cx="92" cy="12" r="1.8" fill="#B8922A" stroke="none"/>
+      <line x1="100" y1="12" x2="200" y2="12"/>
+    </g>
+  </svg>
+  <svg class="orn orn-right" viewBox="0 0 200 24" fill="none">
+    <g opacity="0.4" stroke="#B8922A" stroke-width="0.8">
+      <line x1="0" y1="12" x2="84" y2="12"/>
+      <circle cx="92" cy="12" r="4.5" stroke="#B8922A" fill="none"/>
+      <circle cx="92" cy="12" r="1.8" fill="#B8922A" stroke="none"/>
+      <line x1="100" y1="12" x2="200" y2="12"/>
+    </g>
+  </svg>
+
+  <!-- Corner botanical motifs -->
+
+<svg class="cm tl" width="80" height="80" viewBox="0 0 80 80"><g stroke="#7A5C14" stroke-width="1" fill="none"><path d="M6,74 Q22,46 40,24 Q52,10 64,4"/><path d="M40,24 Q32,33 22,40"/><path d="M40,24 Q48,33 58,40"/><path d="M22,44 Q17,38 14,30"/><path d="M22,44 Q28,38 30,30"/><path d="M56,36 Q50,30 48,20"/><path d="M56,36 Q62,29 60,19"/><circle cx="64" cy="4" r="3" fill="#7A5C14"/><circle cx="14" cy="30" r="2" fill="#7A5C14"/><circle cx="48" cy="20" r="2" fill="#7A5C14"/></g></svg>
+<svg class="cm tr" width="80" height="80" viewBox="0 0 80 80"><g stroke="#7A5C14" stroke-width="1" fill="none"><path d="M6,74 Q22,46 40,24 Q52,10 64,4"/><path d="M40,24 Q32,33 22,40"/><path d="M40,24 Q48,33 58,40"/><path d="M22,44 Q17,38 14,30"/><path d="M22,44 Q28,38 30,30"/><path d="M56,36 Q50,30 48,20"/><path d="M56,36 Q62,29 60,19"/><circle cx="64" cy="4" r="3" fill="#7A5C14"/><circle cx="14" cy="30" r="2" fill="#7A5C14"/><circle cx="48" cy="20" r="2" fill="#7A5C14"/></g></svg>
+<svg class="cm bl" width="80" height="80" viewBox="0 0 80 80"><g stroke="#7A5C14" stroke-width="1" fill="none"><path d="M6,74 Q22,46 40,24 Q52,10 64,4"/><path d="M40,24 Q32,33 22,40"/><path d="M40,24 Q48,33 58,40"/><path d="M22,44 Q17,38 14,30"/><path d="M22,44 Q28,38 30,30"/><path d="M56,36 Q50,30 48,20"/><path d="M56,36 Q62,29 60,19"/><circle cx="64" cy="4" r="3" fill="#7A5C14"/><circle cx="14" cy="30" r="2" fill="#7A5C14"/><circle cx="48" cy="20" r="2" fill="#7A5C14"/></g></svg>
+<svg class="cm br" width="80" height="80" viewBox="0 0 80 80"><g stroke="#7A5C14" stroke-width="1" fill="none"><path d="M6,74 Q22,46 40,24 Q52,10 64,4"/><path d="M40,24 Q32,33 22,40"/><path d="M40,24 Q48,33 58,40"/><path d="M22,44 Q17,38 14,30"/><path d="M22,44 Q28,38 30,30"/><path d="M56,36 Q50,30 48,20"/><path d="M56,36 Q62,29 60,19"/><circle cx="64" cy="4" r="3" fill="#7A5C14"/><circle cx="14" cy="30" r="2" fill="#7A5C14"/><circle cx="48" cy="20" r="2" fill="#7A5C14"/></g></svg>
+
+  <!-- CENTER LOGO -->
+
+  <div class="center-logo">
+    <div class="logo-emblem">
+      <img class="emblem-img" src="data:image/jpeg;base64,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" alt="Rosso Fuoco"/>
+    </div>
+    <div class="logo-name"><span class="blck">ROSSO</span>&thinsp;<span class="red">FUOCO</span></div>
+    <div class="logo-rule-wrap">
+      <div class="logo-rule"></div><div class="logo-diamond"></div><div class="logo-rule"></div>
+    </div>
+    <div class="logo-sub">Ristorante Italiano &amp; Cinese</div>
+    <div class="logo-info">
+      <div class="logo-address">
+        <svg width="9" height="11" viewBox="0 0 9 11" fill="none" style="vertical-align:middle;margin-right:4px;"><path d="M4.5 0C2.57 0 1 1.57 1 3.5C1 6.13 4.5 11 4.5 11C4.5 11 8 6.13 8 3.5C8 1.57 6.43 0 4.5 0ZM4.5 4.75C3.81 4.75 3.25 4.19 3.25 3.5C3.25 2.81 3.81 2.25 4.5 2.25C5.19 2.25 5.75 2.81 5.75 3.5C5.75 4.19 5.19 4.75 4.5 4.75Z" fill="#B8922A"/></svg>
+        Via Primo Settembre 27/A &nbsp;&middot;&nbsp; Peretola Osmannoro (FI)
+      </div>
+      <div class="logo-phones">
+        <svg width="9" height="12" viewBox="0 0 10 14" fill="none" style="vertical-align:middle;margin-right:4px;"><rect x="1" y="0.5" width="8" height="13" rx="1.5" stroke="#B8922A" stroke-width="1" fill="none"/><circle cx="5" cy="11.5" r="0.8" fill="#B8922A"/><line x1="3" y1="2.5" x2="7" y2="2.5" stroke="#B8922A" stroke-width="0.8"/></svg>
+        +39 379 249 6490 &nbsp;&middot;&nbsp; +39 055 936 1547
+      </div>
+    </div>
+  </div>
+
+  <!-- QR: Italiano (top-left) -->
+
+  <div class="qr-zone TL">
+    <div class="qr-frame">
+      <span class="fc-tr"></span><span class="fc-bl"></span>
+      <canvas id="qr-it" style="width:136px;height:136px;display:block;"></canvas>
+    </div>
+    <div class="lang-flag"></div>
+    <div class="qr-label">Italiano</div>
+    <div class="qr-scan">Scan to view the menu</div>
+  </div>
+
+  <!-- QR: English (top-right) -->
+
+  <div class="qr-zone TR">
+    <div class="qr-frame">
+      <span class="fc-tr"></span><span class="fc-bl"></span>
+      <canvas id="qr-en" style="width:136px;height:136px;display:block;"></canvas>
+    </div>
+    <div class="lang-flag"></div>
+    <div class="qr-label">English</div>
+    <div class="qr-scan">Scan to view the menu</div>
+  </div>
+
+  <!-- QR: Français (bottom-left) -->
+
+  <div class="qr-zone BL">
+    <div class="qr-frame">
+      <span class="fc-tr"></span><span class="fc-bl"></span>
+      <canvas id="qr-fr" style="width:136px;height:136px;display:block;"></canvas>
+    </div>
+    <div class="lang-flag"></div>
+    <div class="qr-label">Fran&ccedil;ais</div>
+    <div class="qr-scan">Scan to view the menu</div>
+  </div>
+
+  <!-- QR: 中文 (bottom-right) -->
+
+  <div class="qr-zone BR">
+    <div class="qr-frame">
+      <span class="fc-tr"></span><span class="fc-bl"></span>
+      <canvas id="qr-zh" style="width:136px;height:136px;display:block;"></canvas>
+    </div>
+    <div class="lang-flag"></div>
+    <div class="qr-label zh">中文</div>
+    <div class="qr-scan">Scan to view the menu</div>
+  </div>
+
+</div><!-- /tablecloth -->
+
+<!-- QR Code library from cdnjs (renders to canvas, no external image requests) -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+(function(){
+
+  /* ===== 4 LIENS DIFFÉRENTS ===== */
+
+  var urls = {
+    'qr-it': 'https://drive.google.com/file/d/1YvTyGQ0fpBxTibSqfSqlAWbonZX2B2Nh/view?usp=drivesdk',
+    'qr-en': '   https://drive.google.com/file/d/1yAl1AY0RIQ1KiFAbX82c71w1Fn3J75-D/view?usp=drivesdk',
+    'qr-fr': '   https://drive.google.com/file/d/1-z5_AftBlEHnZPiZmQxIPTQ2A_Eedt8d/view?usp=drivesdk',
+    'qr-zh': '   https://drive.google.com/file/d/17DEZYXYtJZRjPQA4gLTm09K7ohGWTLow/view?usp=drivesdk'
+  };
+
+  /* ===== IDS DES QR CODES ===== */
+
+  var ids = ['qr-it','qr-en','qr-fr','qr-zh'];
+
+  ids.forEach(function(id){
+
+    /* lien correspondant au QR */
+    var URL = urls[id];
+
+    /* récupère le canvas */
+    var canvas = document.getElementById(id);
+
+    if(!canvas) return;
+
+    /* création temporaire */
+    var div = document.createElement('div');
+    div.style.display = 'none';
+
+    document.body.appendChild(div);
+
+    /* génération QR */
+    var qr = new QRCode(div, {
+      text: URL,
+      width: 136,
+      height: 136,
+      colorDark: '#1A1A1A',
+      colorLight: '#FDFAF3',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    /* copie du QR dans le canvas */
+    var inner = div.querySelector('canvas') || div.querySelector('img');
+
+    if(inner && inner.tagName === 'CANVAS'){
+
+      canvas.width = inner.width;
+      canvas.height = inner.height;
+
+      canvas
+        .getContext('2d')
+        .drawImage(inner, 0, 0);
+
+    } else if(inner && inner.tagName === 'IMG'){
+
+      inner.onload = function(){
+
+        canvas.width = 136;
+        canvas.height = 136;
+
+        canvas
+          .getContext('2d')
+          .drawImage(inner, 0, 0, 136, 136);
+
+      };
+
+      if(inner.complete) inner.onload();
+    }
+
+    /* nettoyage */
+    document.body.removeChild(div);
+
+  });
+
+})();
+</script>
+
+</body>
+</html>
